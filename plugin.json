@@ -1,0 +1,13 @@
+{
+  "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
+  "name": "pstack-planning",
+  "version": "0.2.0",
+  "description": "Product planning skills for pstack-codex with Linear or GitHub Issues.",
+  "author": {
+    "name": "pstack-codex contributors"
+  },
+  "homepage": "https://github.com/smartobc-stephen/pstack-planning",
+  "repository": "https://github.com/smartobc-stephen/pstack-planning",
+  "license": "MIT",
+  "keywords": ["pstack", "planning", "codex", "linear", "github-issues"]
+}

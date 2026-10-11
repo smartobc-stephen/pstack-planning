@@ -8,7 +8,7 @@ The two trackers use the same document headings and links. A tracker choice is c
 
 ## Why the skills change
 
-Matt's [skills repository](https://github.com/mattpocock/skills) supplies useful stages, but its published plugin installs a larger workflow. This fork exposes only the planning stages used here. Keep the upstream Git history and MIT notice so a maintainer can review later changes against Matt's work.
+Matt's [skills repository](https://github.com/mattpocock/skills) supplies useful stages, but its published plugin installs a larger workflow. This fork contains only the planning stages used here. Keep the upstream Git history and MIT notice so a maintainer can review later changes against Matt's work.
 
 | Source behavior | Adapted behavior | Reason |
 | --- | --- | --- |
@@ -35,7 +35,7 @@ When Linear is selected and its GitHub integration is approved, include the Line
 
 ## File ownership and implementation order
 
-1. **Fork and scope.** Preserve the upstream commit and license. Set the plugin manifest to install only the four planning skills and a narrow tracker setup skill. Remove inherited issue and release workflows, issue templates, and unused release packaging so they cannot act on the fork. Update the fork README and installation instructions. Verify that unselected skills are not exposed after installation.
+1. **Fork and scope.** Preserve the upstream commit and license. Keep only the four planning skills and a narrow tracker setup skill in the tree and plugin manifest. Remove inherited issue and release workflows, issue templates, unused release packaging, and unrelated skills. Update the fork README and installation instructions. Verify that exactly five skills remain and are exposed after installation.
 2. **Tracker setup.** Adapt upstream setup for a repository-wide Linear choice and GitHub Issues fallback. Define the issue create, read, link, child, and blocking operations used by the four skills. Check the real Linear connector or API before promising specific fields. Verify both configurations with dry examples.
 3. **Planning stages.** Adapt `grill-with-docs`, `wayfinder`, `to-spec`, and `to-tickets` to the artifact contract. Keep their names and source paths where practical so upstream diffs remain readable. Update their human-facing docs and the fork's routing instructions.
 4. **pstack handoff.** Make the smallest change to pstack-codex `plan-work` and its planning docs so a durable plan can be published as the execution plan issue under the configured tracker. Do not make the base plugin depend on the add-on for ordinary chat plans.

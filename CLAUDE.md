@@ -2,15 +2,15 @@
 
 This repository is a fork of `mattpocock/skills`. Preserve the upstream Git ancestry and the MIT `LICENSE`.
 
-The plugin ships only these skill directories, listed explicitly in `.claude-plugin/plugin.json`:
+Both plugins ship the same five skill directories. Claude Code lists them in `.claude-plugin/plugin.json`; Codex discovers them directly under `skills/` through the root `plugin.json`:
 
-- `skills/engineering/grill-with-docs`
-- `skills/engineering/setup-planning-tracker`
-- `skills/engineering/to-spec`
-- `skills/engineering/to-tickets`
-- `skills/engineering/wayfinder`
+- `skills/grill-with-docs`
+- `skills/setup-planning-tracker`
+- `skills/to-spec`
+- `skills/to-tickets`
+- `skills/wayfinder`
 
-All other skill directories remain as upstream source for comparison. Do not add them to the plugin manifest or describe them as installed features. A retained source file may be updated only when an upstream merge requires it or when preserving it helps review an adaptation.
+Keep only the five shipped skill directories in this fork. Review other upstream skills through Git history or the `upstream` remote. Do not add a skill just because it is useful; check its planning purpose and overlap with pstack-codex first.
 
 The shipped skills work with pstack-codex. They keep product discovery, product specs, and implementation tickets on the configured tracker. pstack-codex `plan-work` owns execution-plan content, including applicable system architecture, program design, and vertical slices.
 
@@ -18,6 +18,6 @@ For each code repository, `docs/agents/planning-tracker.md` selects either `line
 
 Keep the product spec and execution plan as separate linked issues. They must link to each other by URL. Implementation tickets link directly to both. Do not require a rigid execution-plan template. pstack `plan-work` includes only the design views that the work needs.
 
-After changing `.claude-plugin/plugin.json` or `.claude-plugin/marketplace.json`, run `claude plugin validate .`. It reports one root `CLAUDE.md` context warning. Inspect the manifest's `skills` array to confirm that it exposes exactly the five shipped directories.
+After changing plugin metadata, run `claude plugin validate .` and test Codex marketplace discovery. Confirm that both plugin formats expose exactly the five shipped skills. Claude validation reports one root `CLAUDE.md` context warning.
 
 No em dashes appear in prose. Use the repository's real skill names and paths. Keep human-facing documentation concise and accurate.

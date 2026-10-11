@@ -2,15 +2,15 @@
 
 `pstack-planning` is a planning add-on for pstack-codex. It keeps product discovery and durable product records in a tracker while pstack-codex owns the execution plan and code work.
 
-The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). It retains upstream source files and Git ancestry so you can compare later upstream changes. The plugin ships only the five skills listed below. The retained source files are not part of the installed add-on.
+The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). It retains upstream Git ancestry so you can compare later changes. The fork contains only the five planning skills listed below.
 
 ## Shipped skills
 
-- [`/setup-planning-tracker`](./skills/engineering/setup-planning-tracker/SKILL.md): configure Linear or GitHub Issues for one code repository.
-- [`/grill-with-docs`](./skills/engineering/grill-with-docs/SKILL.md): settle product questions before a product spec.
-- [`/wayfinder`](./skills/engineering/wayfinder/SKILL.md): organize a long, uncertain product effort as a map and decision issues.
-- [`/to-spec`](./skills/engineering/to-spec/SKILL.md): publish a product spec.
-- [`/to-tickets`](./skills/engineering/to-tickets/SKILL.md): publish implementation tickets from a pstack execution plan.
+- [`/setup-planning-tracker`](./skills/setup-planning-tracker/SKILL.md): configure Linear or GitHub Issues for one code repository.
+- [`/grill-with-docs`](./skills/grill-with-docs/SKILL.md): settle product questions before a product spec.
+- [`/wayfinder`](./skills/wayfinder/SKILL.md): organize a long, uncertain product effort as a map and decision issues.
+- [`/to-spec`](./skills/to-spec/SKILL.md): publish a product spec.
+- [`/to-tickets`](./skills/to-tickets/SKILL.md): publish implementation tickets from a pstack execution plan.
 
 ## Use it with pstack-codex
 
@@ -51,7 +51,7 @@ For Claude Code, run:
 /plugin install pstack-planning --marketplace smartobc-stephen/pstack-planning
 ```
 
-For Codex, run:
+For Codex, add this repository as a marketplace, then install the plugin:
 
 ```bash
 codex plugin marketplace add smartobc-stephen/pstack-planning
@@ -67,13 +67,13 @@ codex mcp login linear
 
 GitHub Issues uses `gh` instead. The setup skill checks access to the selected tracker before it writes the repository configuration.
 
-For another agent, install the plugin from the fork's marketplace or install the five directories in `.claude-plugin/plugin.json`. Do not install the whole `skills/` tree, because it includes retained upstream source that this add-on does not ship.
+The root `plugin.json` is the portable Codex manifest. Codex discovers the five folders directly under `skills/`. Claude Code uses `.claude-plugin/plugin.json` to install the same folders.
 
 ## Updating from upstream
 
-1. Run `git fetch upstream` and compare the five shipped skill paths with `upstream/main`.
+1. Run `git fetch upstream`. Compare each local `skills/<name>/` with `upstream/main:skills/engineering/<name>/`. Upstream files removed from this fork remain available through that remote and Git history.
 2. Adopt changes that serve this planning flow. Explain why each adopted behavior changes the fork.
-3. Bump `.claude-plugin/plugin.json`'s version and run `claude plugin validate .`.
+3. Bump the versions in `plugin.json` and `.claude-plugin/plugin.json`. Validate both plugin formats.
 4. Review the diff, then commit and push the fork.
 
 The fork has no inherited issue triage or release automation. Its updates are deliberate commits.

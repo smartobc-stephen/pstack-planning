@@ -1,6 +1,6 @@
 {
   "name": "pstack-planning",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "Planning stages for pstack-codex: product discovery, product specs, execution-plan handoff, and vertical-slice tickets.",
   "author": {
     "name": "pstack-codex contributors"
@@ -16,10 +16,10 @@
     "github-issues"
   ],
   "skills": [
-    "./skills/engineering/grill-with-docs",
-    "./skills/engineering/setup-planning-tracker",
-    "./skills/engineering/to-spec",
-    "./skills/engineering/to-tickets",
-    "./skills/engineering/wayfinder"
+    "./skills/grill-with-docs",
+    "./skills/setup-planning-tracker",
+    "./skills/to-spec",
+    "./skills/to-tickets",
+    "./skills/wayfinder"
   ]
 }

@@ -1,35 +1,9 @@
 # Scope
 
-This repo is the set of skills I use every day. It is curated: ideas are welcome, and each one is judged against the bar below. Issues are for tracking changes to the skills. Questions and discussion go to [GitHub Discussions](https://github.com/mattpocock/skills/discussions).
+This fork ships a planning add-on for pstack-codex. It keeps five skills: `setup-planning-tracker`, `grill-with-docs`, `wayfinder`, `to-spec`, and `to-tickets`. pstack-codex owns execution planning and implementation.
 
-## The bar
+Changes belong here when they improve one of those five skills or the link between product specs, execution plans, and slice tickets. Add another skill only for a demonstrated planning gap that the five skills and pstack-codex cannot cover. General usefulness is not enough reason to install it in both plugins.
 
-An idea or feedback issue stays open only if it clears **both** parts:
+Each code repository selects one planning tracker. Use Linear when client policy permits its GitHub integration. Use GitHub Issues when the client requires GitHub or does not grant integration access. Keep the product spec and execution plan as separate linked issues in either tracker. GitHub remains the code and pull request home.
 
-1. **Observed failure.** It describes something that went wrong in a real session: what you ran, what the skill did, what you expected. A hypothetical improvement ("it would be better if...") does not clear this part.
-2. **Fits the philosophy.** It does not match anything in [`.out-of-scope/`](./.out-of-scope/) or a past rejection, and it is not a config option, a harness-specific branch, or a tweak to suit one person's workflow. Those belong in your own `CLAUDE.md` / `AGENTS.md`, or in a fork (skills.sh gives you an editable copy).
-
-Size is irrelevant: a one-word fix and a rewrite face the same bar. Reactions and +1 comments do not count towards it.
-
-## By bucket
-
-- **`engineering/`, `productivity/`, `in-progress/`**: the bar above.
-- **`misc/`**: frozen and unmaintained. Every issue is closed. See [`frozen-misc-skills.md`](./.out-of-scope/frozen-misc-skills.md).
-- **New skills**: proposals and contributions are closed. If the behaviour composes from existing skills, it does not get a new one. See [`new-skills.md`](./.out-of-scope/new-skills.md).
-
-## Already decided
-
-Each file in [`.out-of-scope/`](./.out-of-scope/) records one rejected concept and why. Read them before filing:
-
-- [`frozen-misc-skills.md`](./.out-of-scope/frozen-misc-skills.md)
-- [`harness-name-collisions.md`](./.out-of-scope/harness-name-collisions.md)
-- [`mainstream-issue-trackers-only.md`](./.out-of-scope/mainstream-issue-trackers-only.md)
-- [`native-question-tool.md`](./.out-of-scope/native-question-tool.md)
-- [`new-skills.md`](./.out-of-scope/new-skills.md)
-- [`question-limits.md`](./.out-of-scope/question-limits.md)
-- [`setup-skill-verify-mode.md`](./.out-of-scope/setup-skill-verify-mode.md)
-- [`subagent-recursion.md`](./.out-of-scope/subagent-recursion.md)
-
-## Unclear issues
-
-An issue that can't be judged against the bar gets one round of questions and the `needs-info` label. With no reply from the reporter in 14 days, it is closed. Rejections close as "not planned".
+Upstream skills outside this scope remain available in the Git history and through the `upstream` remote. Review them when updating the fork; do not install them by default.
