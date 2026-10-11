@@ -1,5 +1,5 @@
 interface:
   display_name: "To Spec"
-  short_description: "Turn a conversation into a spec"
+  short_description: "Publish a product spec and link its execution plan"
 policy:
   allow_implicit_invocation: false

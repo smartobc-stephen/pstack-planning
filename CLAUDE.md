@@ -1,31 +1,23 @@
-Skills are organized into bucket folders under `skills/`:
+# pstack-planning repository instructions
 
-- `engineering/`: daily code work
-- `productivity/`: daily non-code workflow tools
-- `misc/`: kept around but rarely used, not promoted
-- `in-progress/`: beta: public on purpose, feedback wanted, not shipped in the plugin
-- `deprecated/`: no longer used
+This repository is a fork of `mattpocock/skills`. Preserve the upstream Git ancestry and the MIT `LICENSE`.
 
-Every skill in `engineering/` or `productivity/` (the **promoted** buckets) must have a reference in the top-level `README.md` and an entry in `.claude-plugin/plugin.json`'s `skills` array (the Claude Code plugin ships exactly the promoted set). Skills in `misc/`, `in-progress/`, and `deprecated/` must not appear in either.
+The plugin ships only these skill directories, listed explicitly in `.claude-plugin/plugin.json`:
 
-Install commands are copied verbatim from [.agents/install-block.md](./.agents/install-block.md). `.claude-plugin/marketplace.json` is the repo's own marketplace. Every agent except Claude Code installs from it to get automatic updates, and Claude Code uses `claude-plugins-official`. Run `claude plugin validate . --strict` after touching either manifest. [ADR 0002](./.agents/adr/0002-ship-as-a-claude-code-plugin.md) records why.
+- `skills/engineering/grill-with-docs`
+- `skills/engineering/setup-planning-tracker`
+- `skills/engineering/to-spec`
+- `skills/engineering/to-tickets`
+- `skills/engineering/wayfinder`
 
-Each skill entry in the top-level `README.md` must link the skill name to its `SKILL.md`.
+All other skill directories remain as upstream source for comparison. Do not add them to the plugin manifest or describe them as installed features. A retained source file may be updated only when an upstream merge requires it or when preserving it helps review an adaptation.
 
-Each bucket folder has a `README.md` that lists every skill in the bucket with a one-line description, with the skill name linked to its `SKILL.md`. The promoted buckets' `README.md`s and the top-level `README.md` group entries into **User-invoked** and **Model-invoked**; non-promoted bucket `README.md`s (`misc/`, `in-progress/`) use a flat list.
+The shipped skills work with pstack-codex. They keep product discovery, product specs, and implementation tickets on the configured tracker. pstack-codex `plan-work` owns execution-plan content, including applicable system architecture, program design, and vertical slices.
 
-Skills in `engineering/` and `productivity/` also have a human-facing docs page at `docs/<bucket>/<skill-name>.md` (the docs tree mirrors those two bucket folders under `skills/`). The published URL is `https://aihero.dev/skills-<skill-name>` regardless of bucket: the docs path is repo organisation only. When you add, rename, or change the behaviour of a skill in `engineering/` or `productivity/`, create or re-sync its docs page following [.agents/writing-docs.md](./.agents/writing-docs.md). A finished page carries four sections: **What it does**, **When to reach for it**, **Common questions**, and **It's working if**. `writing-docs.md` holds the template, the section order, and where to hunt for the questions. Skills in the non-promoted buckets (`misc/`, `in-progress/`, `deprecated/`) get **no** docs page. The one exception is a promoted skill removed outright: its page stays, marked archived (see `writing-docs.md`).
+For each code repository, `docs/agents/planning-tracker.md` selects either `linear` or `github`. Use Linear when the client permits the Linear GitHub integration. Use GitHub Issues if client policy does not permit it or the client will not grant access. Never switch automatically after an operation fails. Do not store credentials in the repository.
 
-Every `SKILL.md` is either user-invoked (`disable-model-invocation: true` plus `policy.allow_implicit_invocation: false` in `agents/openai.yaml`, reachable only by the human) or model-invoked (model- or user-reachable). See [.agents/invocation.md](./.agents/invocation.md).
+Keep the product spec and execution plan as separate linked issues. They must link to each other by URL. Implementation tickets link directly to both. Do not require a rigid execution-plan template. pstack `plan-work` includes only the design views that the work needs.
 
-[`ask-matt`](./skills/engineering/ask-matt/SKILL.md) is the router that maps every user-reachable skill and how they relate. The same trigger that re-syncs a docs page applies to it: whenever you add, rename, remove, or change how a user-reachable skill fits the flows, re-read `ask-matt`'s `SKILL.md` and update it so the map stays accurate: a new skill it never mentions, or a stale one it still routes to, is a router that lies.
+After changing `.claude-plugin/plugin.json` or `.claude-plugin/marketplace.json`, run `claude plugin validate .`. It reports one root `CLAUDE.md` context warning. Inspect the manifest's `skills` array to confirm that it exposes exactly the five shipped directories.
 
-To (re)link every skill outside `deprecated/` and `misc/` into the local harness skill directories (`~/.claude/skills`, `~/.agents/skills`), run `scripts/link-skills.sh`. Each entry is a symlink into this repo, so a `git pull` keeps installed skills current; re-run the script after adding, removing, or renaming a skill.
-
-No em-dashes anywhere in this repo's prose (`SKILL.md` files, docs, `README.md`, `CHANGELOG.md`, ADRs, changesets, code comments). Where a sentence reaches for one, rewrite it instead with a comma, colon, period, parentheses, or a conjunction, whichever the sentence actually wants; never do a blind character substitution.
-
-## Agent skills
-
-### Triage labels
-
-Canonical names, unchanged. See `docs/agents/triage-labels.md`. Issues are judged against [`SCOPE.md`](./SCOPE.md).
+No em dashes appear in prose. Use the repository's real skill names and paths. Keep human-facing documentation concise and accurate.

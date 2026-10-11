@@ -1,75 +1,33 @@
 ---
 name: to-spec
-description: "Turn the current conversation into a spec and publish it to the project issue tracker: no interview, just synthesis of what you've already discussed."
+description: Publish a settled product spec to the configured tracker and link it to a separate pstack execution plan when the work needs one.
 disable-model-invocation: true
 ---
 
-This skill takes the current conversation context and codebase understanding and produces a spec. Do NOT interview the user; just synthesize what you already know.
+# To Spec
 
-The issue tracker and triage label vocabulary should have been provided to you. If not, tell the user to run `/setup-matt-pocock-skills`.
+Turn settled product decisions into one product spec issue. Do not interview the user again, redesign the system, or invent missing decisions. If a material product question is still open, return to `/grill-with-docs` or the relevant wayfinder decision issue.
 
-## Process
+Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write.
 
-1. Explore the repo to understand the current state of the codebase, if you haven't already. Use the project's domain glossary vocabulary throughout the spec, and respect any ADRs in the area you're touching.
+## Product spec
 
-2. Sketch out the seams at which you're going to test the feature. Existing seams should be preferred to new ones. Use the highest seam possible. If new seams are needed, propose them at the highest point you can. The fewer seams across the codebase, the better - the ideal number is one.
+Write the spec for people who need to understand what the product must do. Include only the sections that clarify this work. A product spec commonly covers:
 
-Check with the user that these seams match their expectations.
+- the problem and intended outcome;
+- users and affected workflows;
+- required behavior, constraints, and failure behavior;
+- accepted decisions and their reasons;
+- acceptance evidence; and
+- out-of-scope work and open questions.
 
-3. Write the spec using the template below, then publish it to the project issue tracker. Apply the `ready-for-agent` triage label - no need for additional triage.
+Do not put system architecture, program design, source paths, or slice order in the product spec. pstack-codex `plan-work` records those in the execution plan when the work needs a durable plan.
 
-<spec-template>
+## Publish and link
 
-## Problem Statement
+1. Publish the product spec as one issue in the configured tracker.
+2. If a pstack execution plan already exists, add its URL to the product spec and add the product spec URL to the execution plan. Confirm that both links resolve before reporting success.
+3. If the work needs a durable execution plan but none exists, hand off to pstack-codex `plan-work`. Do not create an implementation plan in this skill.
+4. Keep the product spec and the execution plan as separate issues. Do not copy either issue into another tracker.
 
-The problem that the user is facing, from the user's perspective.
-
-## Solution
-
-The solution to the problem, from the user's perspective.
-
-## User Stories
-
-A LONG, numbered list of user stories. Each user story should be in the format of:
-
-1. As an <actor>, I want a <feature>, so that <benefit>
-
-<user-story-example>
-1. As a mobile bank customer, I want to see balance on my accounts, so that I can make better informed decisions about my spending
-</user-story-example>
-
-This list of user stories should be extremely extensive and cover all aspects of the feature.
-
-## Implementation Decisions
-
-A list of implementation decisions that were made. This can include:
-
-- The modules that will be built/modified
-- The interfaces of those modules that will be modified
-- Technical clarifications from the developer
-- Architectural decisions
-- Schema changes
-- API contracts
-- Specific interactions
-
-Do NOT include specific file paths or code snippets. They may end up being outdated very quickly.
-
-Exception: if a prototype produced a snippet that encodes a decision more precisely than prose can (state machine, reducer, schema, type shape), inline it within the relevant decision and note briefly that it came from a prototype. Trim to the decision-rich parts, not a working demo, just the important bits.
-
-## Testing Decisions
-
-A list of testing decisions that were made. Include:
-
-- A description of what makes a good test (only test external behavior, not implementation details)
-- Which modules will be tested
-- Prior art for the tests (i.e. similar types of tests in the codebase)
-
-## Out of Scope
-
-A description of the things that are out of scope for this spec.
-
-## Further Notes
-
-Any further notes about the feature.
-
-</spec-template>
+Small, fully settled work can remain in chat. Publish a product spec when the work needs a durable shared record or must hand off to a later planning or implementation session.

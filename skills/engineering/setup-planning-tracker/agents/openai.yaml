@@ -1,0 +1,5 @@
+interface:
+  display_name: "Setup Planning Tracker"
+  short_description: "Configure the planning tracker for one repository"
+policy:
+  allow_implicit_invocation: false

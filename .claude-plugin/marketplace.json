@@ -1,22 +1,22 @@
 {
-  "name": "mattpocock",
+  "name": "pstack-planning",
   "owner": {
-    "name": "Matt Pocock",
-    "url": "https://www.aihero.dev"
+    "name": "pstack-codex contributors",
+    "url": "https://github.com/smartobc-stephen/pstack-planning"
   },
-  "description": "Matt Pocock's skills for real engineering, as an installable Claude Code plugin.",
+  "description": "Planning stages that pair with pstack-codex, as an installable plugin.",
   "plugins": [
     {
-      "name": "mattpocock-skills",
+      "name": "pstack-planning",
       "source": "./",
-      "description": "Matt Pocock's agent skills for real engineering (grilling, spec/ticket flows, TDD, code review, domain modelling and more).",
+      "description": "Product discovery, product specs, execution-plan handoff, and vertical-slice tickets for pstack-codex.",
       "category": "engineering",
       "keywords": [
-        "engineering",
-        "skills",
-        "tdd",
-        "code-review",
-        "grilling"
+        "planning",
+        "product-design",
+        "pstack",
+        "linear",
+        "github-issues"
       ]
     }
   ]
