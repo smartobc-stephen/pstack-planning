@@ -2,7 +2,7 @@
 
 ## What it does
 
-`setup-planning-tracker` configures one planning tracker for one code repository. It writes `docs/agents/planning-tracker.md`, which the other four skills read.
+`setup-planning-tracker` configures one planning tracker for one code repository. It writes `docs/agents/planning-tracker.md`, which the tracker-backed skills read.
 
 It records no credentials. The configuration stores the code repository URL and the non-secret tracker identifiers that future sessions need.
 

@@ -9,7 +9,7 @@
     {
       "name": "pstack-planning",
       "source": "./",
-      "description": "Product discovery, product specs, execution-plan handoff, and vertical-slice tickets for pstack-codex.",
+      "description": "Domain language, product discovery, specs, execution-plan handoff, and tickets for pstack-codex.",
       "category": "engineering",
       "keywords": [
         "planning",

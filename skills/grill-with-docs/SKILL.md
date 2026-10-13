@@ -13,10 +13,10 @@ Read the repository instructions and existing product material before asking que
 ## Process
 
 1. State the proposed outcome and the evidence that would show it works.
-2. Read the relevant product material, user-facing behavior, and repository constraints. Do not create a glossary, ADR, or other planning document only because this skill ran.
+2. Read the relevant product material, user-facing behavior, repository constraints, and `GLOSSARY.md` when terminology matters. Do not create a glossary or planning document only because this skill ran.
 3. Ask the smallest set of questions that resolves the remaining uncertainty. Cover users, behavior, scope, failure cases, and acceptance evidence when they are relevant. Explain why each question matters when the reason is not obvious.
 4. Record each settled decision in the active discussion or decision issue. Record the decision, its reason, and any remaining uncertainty. Do not make a decision for the user when product intent is unknown.
-5. When the repository already uses local domain documentation and a durable decision needs to live there, update that documentation. Otherwise, leave the tracker issue or discussion as the record.
+5. When a term is disputed or newly settled, use `domain-modeling` to clarify it. Update `GLOSSARY.md` only after the term is settled. Keep the product decision and its reason in the active issue or discussion. Do not create an ADR as part of this product interview.
 6. Hand off to `/to-spec` when product intent is settled. Use `/wayfinder` when the effort needs several sessions and the next questions are still unclear.
 
 Do not write system architecture, program design, file layouts, or implementation slices here. pstack-codex `plan-work` owns those decisions after the product spec is ready.

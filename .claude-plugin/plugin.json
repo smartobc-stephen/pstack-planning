@@ -1,7 +1,7 @@
 {
   "name": "pstack-planning",
-  "version": "0.2.0",
-  "description": "Planning stages for pstack-codex: product discovery, product specs, execution-plan handoff, and vertical-slice tickets.",
+  "version": "0.3.0",
+  "description": "Planning and domain language for pstack-codex: product discovery, specs, execution-plan handoff, and tickets.",
   "author": {
     "name": "pstack-codex contributors"
   },
@@ -16,6 +16,7 @@
     "github-issues"
   ],
   "skills": [
+    "./skills/domain-modeling",
     "./skills/grill-with-docs",
     "./skills/setup-planning-tracker",
     "./skills/to-spec",

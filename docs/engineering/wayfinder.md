@@ -4,7 +4,7 @@
 
 `wayfinder` organizes an uncertain product effort that needs several sessions. It creates a map issue and focused decision issues, then moves those decisions toward a product spec.
 
-The map is planning work. Its issues resolve product direction, scope, and acceptance evidence. It does not create implementation tickets.
+The map is planning work. Its issues resolve product direction, scope, and acceptance evidence. When a decision settles a domain term, `domain-modeling` updates `GLOSSARY.md`; the issue keeps the decision and its reason. The map does not create implementation tickets.
 
 ## When to reach for it
 

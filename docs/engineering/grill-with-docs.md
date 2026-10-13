@@ -4,7 +4,7 @@
 
 `grill-with-docs` resolves the product questions that would change a product spec. It reads the existing product and repository context, asks only the questions that remain, and records the resulting decisions in the active discussion or wayfinder decision issue.
 
-It does not force a glossary, ADR, or local planning document. It updates existing domain documentation only when a durable decision belongs there.
+It uses `domain-modeling` when a term is disputed or settled. That skill creates or updates `GLOSSARY.md` only for agreed terminology. Product decisions stay in the discussion or tracker issue; this workflow does not create ADRs.
 
 ## When to reach for it
 
@@ -20,7 +20,7 @@ When the work has a wayfinder decision issue, write the decision there. Otherwis
 
 **Does it create repository documentation?**
 
-Only when the repository already uses local domain documentation and the decision needs to live there. The tracker is the durable planning home for this add-on.
+Only `GLOSSARY.md` for an agreed term. `domain-modeling` creates it lazily if needed. The tracker remains the home for product decisions.
 
 ## It's working if
 

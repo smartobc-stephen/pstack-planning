@@ -21,7 +21,7 @@ Use the parent and blocking modes in `docs/agents/planning-tracker.md`. For `bod
 1. Define the destination. Name the product decision or product spec that ends the map.
 2. Inspect existing product material and repository context. Ask broad questions to find the decisions that block the destination.
 3. Publish the map and the immediately actionable decision issues. Leave future questions in the map until they can be stated precisely.
-4. Work one decision issue at a time unless independent research makes parallel work useful. Record the question, evidence, decision, reason, and effects on other issues. Close the issue after recording its resolution.
+4. Work one decision issue at a time unless independent research makes parallel work useful. Record the question, evidence, decision, reason, and effects on other issues. When the decision settles a domain term, use `domain-modeling` to update `GLOSSARY.md`. Close the issue after recording its resolution.
 5. Update the map as decisions change what remains. Add newly clear decision issues. Close work that falls outside the destination.
 6. When no material product decisions remain, publish a product spec with `/to-spec` and link it from the map.
 

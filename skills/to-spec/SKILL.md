@@ -8,7 +8,7 @@ disable-model-invocation: true
 
 Turn settled product decisions into one product spec issue. Do not interview the user again, redesign the system, or invent missing decisions. If a material product question is still open, return to `/grill-with-docs` or the relevant wayfinder decision issue.
 
-Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write.
+Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write. Use established terms from `GLOSSARY.md` when it exists. If an accepted decision settles a new term, use `domain-modeling` to update the glossary before publishing.
 
 ## Product spec
 

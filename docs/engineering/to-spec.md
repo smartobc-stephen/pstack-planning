@@ -4,7 +4,7 @@
 
 `to-spec` publishes one product spec issue from decisions already settled in the discussion or a completed wayfinder map. It describes what the product must do and how success is shown.
 
-The product spec remains separate from the pstack execution plan. The two issues link to each other by URL when an execution plan exists.
+The product spec uses established terms from `GLOSSARY.md`. If a settled decision adds a term, `domain-modeling` records it before publication. The product spec remains separate from the pstack execution plan; the two issues link to each other by URL when an execution plan exists.
 
 ## When to reach for it
 

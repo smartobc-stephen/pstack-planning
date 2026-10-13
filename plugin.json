@@ -1,8 +1,8 @@
 {
   "$schema": "https://agent-plugins.org/schemas/1.0.0/plugin.schema.json",
   "name": "pstack-planning",
-  "version": "0.2.0",
-  "description": "Product planning skills for pstack-codex with Linear or GitHub Issues.",
+  "version": "0.3.0",
+  "description": "Product planning and domain language skills for pstack-codex with Linear or GitHub Issues.",
   "author": {
     "name": "pstack-codex contributors"
   },
