@@ -72,10 +72,12 @@ The root `plugin.json` is the portable Codex manifest. Codex discovers the six f
 
 ## Updating from upstream
 
-1. Run `git fetch upstream`. Compare each local `skills/<name>/` with `upstream/main:skills/engineering/<name>/`. Upstream files removed from this fork remain available through that remote and Git history.
-2. Adopt changes that serve this planning flow. Explain why each adopted behavior changes the fork.
-3. Bump the versions in `plugin.json` and `.claude-plugin/plugin.json`. Validate both plugin formats.
-4. Review the diff, then commit and push the fork.
+1. Read the reviewed-through SHA, scope, and outstanding decisions in [UPSTREAM.md](./UPSTREAM.md), then run `git fetch upstream`.
+2. List commits with `git log --reverse <reviewed-sha>..upstream/main`. Inspect relevant patches with `git show <sha>` before comparing final files. An endpoint diff alone can hide changes later reverted.
+3. Compare local `skills/<name>/` with upstream `skills/engineering/<name>/`. The local `setup-planning-tracker` replaces upstream `setup-matt-pocock-skills`. Record each commit's disposition as adopted, already covered, excluded, or deferred, with its reason. Group commits when they share a decision.
+4. Apply accepted changes and verify the affected behavior. For shipped changes, bump the plugin versions and validate both plugin formats as required by `CLAUDE.md`. A review that changes only its documentation needs documentation checks, without a plugin release or runtime tests.
+5. Advance the reviewed-through SHA only after every commit has a disposition within scope. Record the review date and outcome, even when nothing is adopted. Keep deferred items visible with their source revisions and revisit conditions.
+6. Check links and the diff, then commit the review record with any adopted changes. Push only when authorized.
 
 The fork has no inherited issue triage or release automation. Its updates are deliberate commits.
 
