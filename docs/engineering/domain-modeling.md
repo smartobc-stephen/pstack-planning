@@ -12,6 +12,8 @@ The skill is available to the agent when a term is disputed or newly settled. In
 
 Setup does not create a glossary. The first agreed term does. Existing `GLOSSARY.md` files keep their structure.
 
+Repositories using the old glossary names `CONTEXT.md` / `CONTEXT-MAP.md` can rerun `/setup-planning-tracker` to migrate them and update existing references. General project context documents keep their names.
+
 ## It's working if
 
 - A settled term appears in `GLOSSARY.md` during the discussion.
