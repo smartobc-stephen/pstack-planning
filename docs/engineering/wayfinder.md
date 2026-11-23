@@ -24,11 +24,14 @@ The map ends when no material product decision remains. Run `/to-spec` to publis
 
 **Can the map include research?**
 
-Yes. Use focused research or a prototype when it answers a specific decision question. Neither requires another workflow from this plugin.
+Yes. Check small facts directly; use authoritative sources, runtime evidence, or a prototype for a specific decision question. Use pstack-codex `how` directly for subsystem explanations and `why` for historical rationale. A separate research skill, branch, or local findings document is not required.
+
+Delegated investigations start with fresh context and a brief carrying the question, relevant decisions, sources, and expected evidence. The lead records findings in the decision issue. Independent questions continue while those depending on a pending result wait.
 
 ## It's working if
 
 - Each decision issue asks one question that changes the product direction or scope.
 - The map links to the decision issues and its final product spec.
 - A resolved issue records the evidence, decision, reason, and effects.
+- Investigations inform product choices without deciding them for the user or adding nested delegation.
 - Implementation tickets appear only after the execution plan exists.

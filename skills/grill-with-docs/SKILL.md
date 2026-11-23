@@ -19,4 +19,14 @@ Read the repository instructions and existing product material before asking que
 5. When a term is disputed or newly settled, use `domain-modeling` to clarify it. Update `GLOSSARY.md` only after the term is settled. Keep the product decision and its reason in the active issue or discussion. Do not create an ADR as part of this product interview.
 6. Hand off to `/to-spec` when product intent is settled. Use `/wayfinder` when the effort needs several sessions and the next questions are still unclear.
 
+## Facts and delegation
+
+Look up discoverable facts instead of asking the user to supply them. Inspect files and tools directly for small checks. Use authoritative documentation or runtime probes for external APIs and live capabilities; source descriptions alone do not prove an integration works.
+
+Invoke pstack-codex `how` directly when an explanation of existing subsystem behavior or structure is needed; it already delegates, so do not wrap it in another subagent. Use `why` for historical rationale and tradeoffs, not every factual interpretation or Git lookup. No separate research skill is required.
+
+Delegate a bounded investigation when separate context or independent work is useful. Start every investigation worker, including `how`'s worker, with fresh context. In Codex, use `fork_turns: "none"`. Supply the question, target repository and revision, relevant settled decisions, source pointers, allowed probes, and the evidence and uncertainty to return.
+
+While an investigation runs, treat its result as an unresolved prerequisite. Ask independent product questions now; wait for the result before asking or settling dependent questions. The lead reconciles findings with accepted decisions and records evidence and remaining uncertainty in the active discussion or decision issue. Product choices remain with the user.
+
 Do not write system architecture, program design, file layouts, or implementation slices here. pstack-codex `plan-work` owns those decisions after the product spec is ready.

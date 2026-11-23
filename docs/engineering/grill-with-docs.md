@@ -22,9 +22,14 @@ When the work has a wayfinder decision issue, write the decision there. Otherwis
 
 Only `GLOSSARY.md` for an agreed term. `domain-modeling` creates it lazily if needed. The tracker remains the home for product decisions.
 
+**Who finds facts needed for the interview?**
+
+The agent checks small facts directly and consults authoritative sources or runtime evidence when needed. It uses pstack-codex `how` for subsystem explanations and `why` for historical rationale. Delegated investigations start with fresh context and a focused brief. Independent questions continue while dependent questions wait; the lead records findings and leaves product choices to the user.
+
 ## It's working if
 
 - The product outcome and acceptance evidence are clear.
 - The remaining questions are small and necessary.
+- Questions do not ask the user to supply discoverable facts, and independent questions continue during investigations.
 - The record says what was decided, why, and what remains open.
 - The next step is a product spec or a wayfinder decision issue.
