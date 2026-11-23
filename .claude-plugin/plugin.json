@@ -1,6 +1,6 @@
 {
   "name": "pstack-planning",
-  "version": "0.3.2",
+  "version": "0.3.3",
   "description": "Planning and domain language for pstack-codex: product discovery, specs, execution-plan handoff, and tickets.",
   "author": {
     "name": "pstack-codex contributors"

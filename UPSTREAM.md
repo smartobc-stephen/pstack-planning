@@ -14,6 +14,8 @@ The reviewed-through revision is the starting point for the next review. It reco
 
 Keep the six-skill planning scope, deliberate tracker selection, separate linked product spec and execution plan, and glossary maintenance without ADR creation. pstack-codex owns architecture, program design, and vertical slices. See [the adaptation rationale](./README.md#why-this-fork-differs-from-upstream) and [repository scope](./SCOPE.md).
 
+The local `to-tickets` refinement in version `0.3.3` makes current and deferred work explicit, links shared rules to parent sections, and checks substantive handoffs with a fresh reader. Allocation gaps return to pstack-codex `plan-work`; ticket publication does not redesign the plan or add user approval steps.
+
 ## Latest review: 2026-11-23
 
 The [comparison from the previous review](https://github.com/mattpocock/skills/compare/5beb35b040e3de97e54fa9e386d7e42d15c295c2...abeeaf95660ba9e8b7c753eb38f441ca707a8823) contains 13 commits, including three merges. Every commit has a disposition below; shared decisions are grouped.
@@ -29,7 +31,7 @@ The [comparison from the previous review](https://github.com/mattpocock/skills/c
 | [4ae2317](https://github.com/mattpocock/skills/commit/4ae2317ddb22b046e26455e4f9c9b3aaaf62212d), [d18183f](https://github.com/mattpocock/skills/commit/d18183fe9d96e1240105a8534e53591e9b49afd7), [5863806](https://github.com/mattpocock/skills/commit/5863806dd4e15c63174bee4e7515a4256792ecfa), [9201b96](https://github.com/mattpocock/skills/commit/9201b96da4af2d663faa13bef984095bb69059b1), [3a05171](https://github.com/mattpocock/skills/commit/3a05171775a49076900759e0dd1b3ef8e2671323) | Excluded | Adds `software-factory`, then adjusts its terminology and fixes its frontmatter, including two merges. This skill and its supporting documents are outside the six-skill planning scope. |
 | [3720905](https://github.com/mattpocock/skills/commit/37209058e45b7c60b36218b7392df0ebcceb247a), [abeeaf9](https://github.com/mattpocock/skills/commit/abeeaf95660ba9e8b7c753eb38f441ca707a8823) | Excluded | Adds frontmatter validation CI and its merge. This is optional maintenance, not a required skill fix. The checker targets the `skills` installer's YAML parser and would add Node/npm tooling absent from this fork. Current Claude validation and Codex discovery pass for all six skills. |
 
-Outcome: review complete through upstream `main` as checked on 2026-11-23. All applicable changes are integrated, with no outstanding deferred items. Plugin version remains `0.3.2`, adding investigation routing and fresh-context delegation to the setup fixes introduced in `0.3.1`. The final eight commits require no further shipped changes or release. The six-skill scope and product spec / execution plan contract are unchanged. Existing repositories receive the updated tracker guidance when setup is rerun.
+Outcome: review complete through upstream `main` as checked on 2026-11-23. All applicable changes are integrated, with no outstanding deferred items. The review shipped plugin version `0.3.2`, adding investigation routing and fresh-context delegation to the setup fixes introduced in `0.3.1`. The final eight commits require no further shipped changes or release. The six-skill scope and product spec / execution plan contract are unchanged. Existing repositories receive the updated tracker guidance when setup is rerun.
 
 ## Previous review: 2026-10-21
 
