@@ -6,7 +6,7 @@ disable-model-invocation: true
 
 # To Spec
 
-Turn settled product decisions into one product spec issue. Do not interview the user again, redesign the system, or invent missing decisions. If a material product question is still open, return to `/grill-with-docs` or the relevant wayfinder decision issue.
+Turn settled product decisions into one product spec issue. If a material product question is still open, return it to the caller for **shape-work** or the relevant Wayfinder decision issue.
 
 Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write. Use established terms from `GLOSSARY.md` when it exists. If an accepted decision settles a new term, use `domain-modeling` to update the glossary before publishing.
 
@@ -25,9 +25,9 @@ Do not put system architecture, program design, source paths, or slice order in 
 
 ## Publish and link
 
-1. Publish the product spec as one issue in the configured tracker.
+1. Publish one product spec issue in the configured tracker. Update the existing issue when resuming work on that spec.
 2. If a pstack execution plan already exists, add its URL to the product spec and add the product spec URL to the execution plan. Confirm that both links resolve before reporting success.
-3. If the work needs a durable execution plan but none exists, hand off to pstack-codex `plan-work`. Do not create an implementation plan in this skill.
+3. Return the spec URL and accepted decisions to the caller. An execution plan belongs to pstack-codex **plan-work**.
 4. Keep the product spec and the execution plan as separate issues. Do not copy either issue into another tracker.
 
 Small, fully settled work can remain in chat. Publish a product spec when the work needs a durable shared record or must hand off to a later planning or implementation session.

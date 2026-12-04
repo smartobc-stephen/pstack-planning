@@ -6,9 +6,9 @@ disable-model-invocation: true
 
 # Wayfinder
 
-Use wayfinder for an uncertain product effort that needs several sessions. It organizes decisions before implementation. Use `/grill-with-docs` when one conversation can settle the product questions.
+Use wayfinder for an uncertain product effort that needs several sessions. It organizes decisions before implementation. Use pstack-codex **shape-work** when one conversation can settle the product questions.
 
-Read `docs/agents/planning-tracker.md` before publishing. It names the tracker and the checked relation modes. Inspect the available tracker tools before each write.
+Read `docs/agents/planning-tracker.md` for the selected tracker and checked relation modes. Load an existing map and its decision issues when resuming. Check authorization and available tracker tools before each write.
 
 ## Artifacts
 
@@ -20,19 +20,9 @@ Use the parent and blocking modes in `docs/agents/planning-tracker.md`. For `bod
 
 1. Define the destination. Name the product decision or product spec that ends the map.
 2. Inspect existing product material and repository context. Ask broad questions to find the decisions that block the destination.
-3. Publish the map and the immediately actionable decision issues. Leave future questions in the map until they can be stated precisely.
-4. Work one decision issue at a time unless independent investigations make parallel work useful. Record the question, evidence, decision, reason, and effects on other issues. When the decision settles a domain term, use `domain-modeling` to update `GLOSSARY.md`. Close the issue after recording its resolution.
+3. Publish or update the map and its immediately actionable decision issues when authorized. Otherwise keep the proposed updates in the conversation. Leave future questions in the map until they can be stated precisely.
+4. Work one decision issue at a time unless independent investigations make parallel work useful. Use pstack-codex **shape-work** with the issue and its evidence to settle the question. Record the decision, reason, evidence, and effects on other issues. Close the issue after recording its resolution.
 5. Update the map as decisions change what remains. Add newly clear decision issues. Close work that falls outside the destination.
-6. When no material product decisions remain, publish a product spec with `/to-spec` and link it from the map.
-
-## Facts and delegation
-
-Look up discoverable facts instead of asking the user to supply them. Inspect files and tools directly for small checks. Use authoritative documentation or runtime probes for external APIs and live capabilities; source descriptions alone do not prove an integration works. A prototype may answer a specific decision question.
-
-Invoke pstack-codex `how` directly for an explanation of existing subsystem behavior or structure; it already delegates, so do not wrap it in another subagent. Use `why` for historical rationale and tradeoffs, not every factual interpretation or Git lookup. No separate research skill, research branch, or local findings document is required.
-
-Delegate a bounded investigation when separate context or independent work is useful. Start every investigation worker, including `how`'s worker, with fresh context. In Codex, use `fork_turns: "none"`. Supply the question, target repository and revision, relevant settled decisions, source pointers, allowed probes, and the evidence and uncertainty to return.
-
-An investigation in progress is an unresolved prerequisite. Continue independent decision questions while it runs; wait for its result before asking or settling dependent questions. The lead reconciles findings with accepted decisions and records the evidence, uncertainty, and effects on the map in the relevant decision issue. Product choices remain with the user.
+6. When no material product decisions remain, use **to-spec** to publish the settled spec and link it from the map when publication is authorized. Return the settled decisions and any spec link to the calling workflow.
 
 The map does not require a fixed body template. Keep it short enough that a later session can find the destination, open decisions, resolved decisions, and the next useful question.

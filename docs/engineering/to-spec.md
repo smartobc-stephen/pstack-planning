@@ -8,7 +8,7 @@ The product spec uses established terms from `GLOSSARY.md`. If a settled decisio
 
 ## When to reach for it
 
-Run `/to-spec` after `/grill-with-docs` or `/wayfinder` has settled product intent. Run pstack-codex `plan-work` afterward when the work needs a durable execution plan.
+Run `/to-spec` when you only need to publish a product spec from settled decisions. For a wider handoff, start with pstack-codex `plan-work` and say which artifacts you need.
 
 Run `/setup-planning-tracker` first. `to-spec` uses the selected tracker to publish the issue.
 
@@ -20,7 +20,7 @@ No. The product spec covers users, behavior, constraints, accepted decisions, ac
 
 **What if a product question remains open?**
 
-Return to `/grill-with-docs` or the relevant wayfinder decision issue. Do not fill the gap with an invented decision.
+Resolve it with pstack-codex `shape-work` or through the relevant Wayfinder decision issue.
 
 ## It's working if
 

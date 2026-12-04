@@ -1,6 +1,6 @@
 # pstack-planning
 
-`pstack-planning` is a planning add-on for pstack-codex. It keeps product discovery and durable product records in a tracker while pstack-codex owns the execution plan and code work.
+`pstack-planning` is a planning add-on for pstack-codex. It adds tracker setup, records for discovery across sessions, and publishing procedures for specs and implementation tickets.
 
 The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). It retains upstream Git ancestry so you can compare later changes. The fork contains the six focused skills listed below.
 
@@ -8,7 +8,7 @@ The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/sk
 
 - [`/setup-planning-tracker`](./skills/setup-planning-tracker/SKILL.md): configure Linear or GitHub Issues for one code repository.
 - [`/domain-modeling`](./skills/domain-modeling/SKILL.md): settle domain terms and maintain `GLOSSARY.md` as they are agreed.
-- [`/grill-with-docs`](./skills/grill-with-docs/SKILL.md): settle product questions before a product spec.
+- [`/grill-with-docs`](./skills/grill-with-docs/SKILL.md): enter pstack-codex `shape-work` directly for a product interview.
 - [`/wayfinder`](./skills/wayfinder/SKILL.md): organize a long, uncertain product effort as a map and decision issues.
 - [`/to-spec`](./skills/to-spec/SKILL.md): publish a product spec.
 - [`/to-tickets`](./skills/to-tickets/SKILL.md): publish implementation tickets from a pstack execution plan.
@@ -17,18 +17,16 @@ The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/sk
 
 1. Install pstack-codex and this add-on.
 2. Run `/setup-planning-tracker` once in each code repository. Choose Linear when the client permits the Linear GitHub integration. Choose GitHub Issues when the client does not permit it or will not grant access.
-3. Use `/grill-with-docs` for a change that needs product decisions. Use `/wayfinder` when the questions require several sessions. `domain-modeling` maintains `GLOSSARY.md` when either workflow settles a term.
-4. Run `/to-spec` to publish the settled product spec.
-5. Use pstack-codex `plan-work` when the work needs a durable execution plan. It produces a separate execution plan issue that links to the product spec, and the product spec links back.
-6. Run `/to-tickets` to publish the execution plan's vertical slices. Every ticket links directly to both the product spec and execution plan.
+3. Start with pstack-codex `plan-work`. Give it the goal or an existing spec or plan URL, and say which artifacts you need. It uses `shape-work` for unresolved product decisions and `wayfinder` when discovery needs several sessions.
+4. For a durable handoff, `plan-work` uses `to-spec` when a product spec is needed, records the execution plan separately, and uses `to-tickets` when the request includes slice issues. The spec and plan link both ways. Each ticket links directly to both.
 
 The product spec explains what the product must do. The pstack execution plan records the applicable system architecture, program design, and vertical slices. Neither artifact replaces the other.
 
 ## Why this fork differs from upstream
 
-The upstream skills provide useful planning stages, but their plugin installs a much broader workflow. This fork keeps the four planning stages, a narrow setup skill, and glossary maintenance. It leaves pstack-codex responsible for execution planning and implementation work.
+This fork adapts the upstream discovery and publishing procedures to pstack-codex planning. Use the individual publishing commands when you only need one artifact.
 
-`domain-modeling` adapts [upstream domain-modeling](https://github.com/mattpocock/skills/tree/main/skills/engineering/domain-modeling) to create and maintain the glossary when a term is settled. It does not create ADRs. `grill-with-docs` calls it for disputed or settled terms, while product decisions stay in the active discussion or issue. This keeps the glossary a vocabulary reference rather than a second product spec.
+`domain-modeling` maintains the glossary as terms are settled. `shape-work` uses it when terminology needs clarification. Decisions and their reasons stay in the active discussion or issue.
 
 `wayfinder` still maps long, uncertain work. It no longer depends on the rest of the upstream workflow or forces a one-ticket session rule. It ends with a product spec.
 

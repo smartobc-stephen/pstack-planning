@@ -8,7 +8,7 @@ The map is planning work. Its issues resolve product direction, scope, and accep
 
 ## When to reach for it
 
-Run `/wayfinder` when you can name the destination but cannot yet name every product decision needed to reach it. Use `/grill-with-docs` when one conversation can settle the questions.
+Run `/wayfinder` when you can name the destination but cannot yet name every product decision needed to reach it. It uses pstack-codex `shape-work` to resolve individual decisions.
 
 Run `/setup-planning-tracker` first so the map and decision issues use the configured tracker.
 
@@ -20,7 +20,7 @@ No. Keep enough information for the next session to find the destination, resolv
 
 **What ends a map?**
 
-The map ends when no material product decision remains. Run `/to-spec` to publish the resulting product spec and link it from the map.
+The map ends when no material product decision remains. Wayfinder uses `to-spec` to publish the result when authorized and links it from the map.
 
 **Can the map include research?**
 
