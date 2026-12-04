@@ -4,6 +4,8 @@
 
 The repository is a fork of [mattpocock/skills](https://github.com/mattpocock/skills). It retains upstream Git ancestry so you can compare later changes. The fork contains the six focused skills listed below.
 
+Start with the [planning guide](./docs/guide/README.md) to plan a change, choose a workflow, or resume from a tracker issue.
+
 ## Shipped skills
 
 - [`/setup-planning-tracker`](./skills/setup-planning-tracker/SKILL.md): configure Linear or GitHub Issues for one code repository.
